@@ -30,7 +30,7 @@ audio{width:100%;margin:6px 0}
 <header><h1>Interview in English: the STAR method</h1>
 <p>Hawa, this is your practice before our next class (Wednesday 9 December, 17:00). Goal: introduce yourself and tell your career story in English, in a clear structure, with a taste of longer sentences.</p>
 <p>Two short sessions of about 25 minutes: <b>Tuesday 8</b> and <b>Wednesday 9 morning</b>. Your answers are saved in your browser.</p></header>
-<nav><a href="#star">1. STAR</a><a href="#model">2. Model</a><a href="#phrases">3. Phrases</a><a href="#long">4. Longer sentences</a><a href="#listen">5. Listen and repeat</a><a href="#write">6. Your story</a><a href="#day2">7. Day 2</a><a href="#export">8. Send me</a></nav>
+<nav><a href="#star">1. STAR</a><a href="#model">2. Model</a><a href="#phrases">3. Phrases</a><a href="#long">4. Longer sentences</a><a href="#wish">4b. Hope / wish</a><a href="#listen">5. Listen and repeat</a><a href="#write">6. Your story</a><a href="#day2">7. Day 2</a><a href="#export">8. Send me</a></nav>
 <main>
 
 <section id="star"><h2>1. What is STAR?</h2>
@@ -91,6 +91,20 @@ audio{width:100%;margin:6px 0}
 <div id="ex"></div>
 </section>
 
+<section id="wish"><h2>4b. Bonus: hope or wish?</h2>
+<p>In interviews and in daily life, these two verbs are often mixed up. Here is the difference.</p>
+<table>
+<tr><th>Use</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>hope</b> + present or future</td><td>a real possibility</td><td>I hope she gets the job. / I hope to visit Brisbane next year.</td></tr>
+<tr><td><b>wish</b> + past tense</td><td>an unreal situation now</td><td>I wish I had more time. / I wish I were taller.</td></tr>
+<tr><td><b>wish</b> + would / could</td><td>you want something to change</td><td>I wish it would stop raining. / I wish I could speak faster.</td></tr>
+<tr><td><b>wish</b> + past perfect</td><td>a regret about the past</td><td>I wish I had studied harder.</td></tr></table>
+<p class="small">Quick test: can it really happen? Yes, use <b>hope</b>. No, or it is already too late, use <b>wish</b>.</p>
+<h3>4 small exercises</h3>
+<p class="small">Choose the correct form, then click "Show an answer".</p>
+<div id="wex"></div>
+</section>
+
 <section id="listen"><h2>5. Listen and repeat (shadowing)</h2>
 <p>Press the button to hear the model answer with your device's English voice. Listen once. Then say it with the voice, at the same time. Do it three times. If the voice sounds poor, install a better English (UK) voice in your device settings.</p>
 <div class="model" id="shadowtext">At Deloitte, in the HR team, new employees often started without their computer or their contract. I was responsible for the onboarding of about thirty people a year, and my goal was to make their first week smooth. First, I listed every step with IT and the managers. Then I created a checklist. After that, I met each new employee on day one, and I asked for feedback after two weeks. As a result, the problems dropped by about half, and the managers said new people became productive faster. I learned that a simple tool, used by everyone, works better than a perfect plan.</div>
@@ -143,13 +157,19 @@ const exs=[["I worked at Deloitte. I learned to manage pressure. (use: which)","
 ["I was supporting the managers. I understood the problem. (use: while)","While I was supporting the managers, I understood the problem."]];
 const ex=document.getElementById('ex');
 exs.forEach((e,i)=>{ex.insertAdjacentHTML('beforeend',`<p><b>${i+1}.</b> ${e[0]}</p><textarea style="min-height:60px" data-k="ex${i}"></textarea><details><summary>Show an answer</summary><div class="upg">${e[1]}</div></details>`)});
+const wexs=[["I ___ you get the job on Friday. (hope / wish)","hope: it is a real possibility."],
+["I ___ I had more time to practise. (hope / wish + past)","wish: unreal now. I wish I had more time."],
+["I ___ I had prepared more for my last interview. (hope / wish)","wish + past perfect: a regret. I wish I had prepared more."],
+["It is cold. I ___ it would get warmer. (hope / wish)","wish + would: you want it to change. I wish it would get warmer."]];
+const wex=document.getElementById('wex');
+wexs.forEach((e,i)=>{wex.insertAdjacentHTML('beforeend',`<p><b>${i+1}.</b> ${e[0]}</p><textarea style="min-height:50px" data-k="wx${i}"></textarea><details><summary>Show an answer</summary><div class="upg">${e[1]}</div></details>`)});
 const K='hawa-star-v1';let D=JSON.parse(localStorage.getItem(K)||'{}');
 document.querySelectorAll('textarea[data-k]').forEach(t=>{t.value=D[t.dataset.k]||'';t.addEventListener('input',()=>{D[t.dataset.k]=t.value;localStorage.setItem(K,JSON.stringify(D));wc()})});
 document.querySelectorAll('input[data-c]').forEach(c=>{c.checked=!!D['c'+c.dataset.c];c.addEventListener('change',()=>{D['c'+c.dataset.c]=c.checked;localStorage.setItem(K,JSON.stringify(D))})});
 function wc(){const n=['S','T','A','R'].map(k=>(D[k]||'').trim().split(/\s+/).filter(Boolean).length).reduce((a,b)=>a+b,0);document.getElementById('count').textContent=n+' words (about 200 words is about 1 min 30).'}wc();
 function speak(r){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById('shadowtext').innerText);u.lang='en-GB';u.rate=r;speechSynthesis.speak(u)}
 function story(){return 'MY STAR STORY\nS: '+(D.S||'')+'\nT: '+(D.T||'')+'\nA: '+(D.A||'')+'\nR: '+(D.R||'')}
-function all(){let s=story()+'\n\nSENTENCE EXERCISES\n';exs.forEach((e,i)=>s+=(i+1)+'. '+(D['ex'+i]||'')+'\n');return s+'\nMY INTRODUCTION\n'+(D.intro||'')+'\n\nTO IMPROVE\n'+(D.notes||'')}
+function all(){let s=story()+'\n\nSENTENCE EXERCISES\n';exs.forEach((e,i)=>s+=(i+1)+'. '+(D['ex'+i]||'')+'\n');exs.length;wexs.forEach((e,i)=>s+='hope/wish '+(i+1)+'. '+(D['wx'+i]||'')+'\n');return s+'\nMY INTRODUCTION\n'+(D.intro||'')+'\n\nTO IMPROVE\n'+(D.notes||'')}
 function cp(s,m){navigator.clipboard.writeText(s).then(()=>{document.getElementById('msg').textContent=m||'Copied.'},()=>{prompt('Copy this:',s)})}
 function copyStory(){cp(story())}function copyAll(){cp(all(),'Copied. Paste it in an email to me.')}
 function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([all()],{type:'text/plain'}));a.download='hawa-star-practice.txt';a.click()}
